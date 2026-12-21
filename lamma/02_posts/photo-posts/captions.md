@@ -35,3 +35,34 @@ LAMMA – A Heritage of Your Own
 
 ---
 Photos: generated with Canva AI (`01_products/photos/`). All Arabic on the plates is typeset with real fonts (Aref Ruqaa) — not AI lettering — so spelling is exact.
+
+---
+
+# Brand pillars series (3 posts, same template)
+
+## Pillar 01 · Arab Identity | الهوية العربية — `pillar-01-arab-identity.png`
+من جمال وتنوّع ثقافاتنا العربية، جمعنا في LAMMA نقوش مميزة وتفاصيل فنية وتصميمات عصرية بتحتفي بتراثنا المشترك ✨
+كل نقشة ليها أصل.. وكل طبق بيحكي جزء من هويتنا.
+
+Inspired by the beauty and diversity of Arab cultures, LAMMA brings together distinctive patterns, artistic details, and modern designs that celebrate our shared heritage.
+
+🛍️ اكتشفوا نقوشنا — اللينك في البايو
+#LAMMA #لمة #الهوية_العربية #نقوش_إسلامية #سيراميك #ArabIdentity
+
+## Pillar 02 · Personalization | التخصيص حسب ذوقك — `pillar-02-personalization.png`
+ذوقك، أسلوبك، سفرتك 🤍
+مع LAMMA عندك الحرية تخصص طقمك: اختار التصميم والنقشة والتفاصيل.. وحتى الكلمة اللي تتكتب على طبقك، عشان سفرتك تعبّر عن شخصيتك.
+
+Your taste, your style, your table. LAMMA gives you the freedom to customize your tableware, choosing the designs and details that reflect your personality.
+
+✉️ ابعتلنا رسالة وصمّم طقمك — LAMMA, A Heritage of Your Own
+#LAMMA #لمة #خصص_طقمك #أطباق_مخصصة #Personalized
+
+## Pillar 03 · Egyptian Heritage | التراث المصري الأصيل — `pillar-03-egyptian-heritage.png`
+من قلب التراث المصري الأصيل 🇪🇬
+LAMMA بتعيد تقديم فنوننا التقليدية — زي التنورة وألوانها — في تصميمات أطباق معاصرة، عشان توصل حتة من ثقافتنا لكل بيت.
+
+Rooted in the richness of authentic Egyptian heritage, LAMMA reimagines traditional artistry through contemporary tableware designs, bringing a piece of our culture into every home.
+
+🛍️ اكتشفوا «حكاياتنا» — اللينك في البايو
+#LAMMA #لمة #التراث_المصري #تنورة #EgyptianHeritage
