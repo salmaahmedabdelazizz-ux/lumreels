@@ -1,0 +1,18 @@
+{
+  "music": { "style": "chill", "gain": -7, "seed": 7 },
+  "sfx": [
+    { "t": 0.33, "name": "thud",           "gain": -5 },
+    { "t": 0.36, "name": "camera-shutter", "gain": -14 },
+    { "t": 3.38, "name": "camera-shutter", "gain": -10 },
+    { "t": 3.40, "name": "swoosh",         "gain": -13 },
+    { "t": 5.58, "name": "camera-shutter", "gain": -10 },
+    { "t": 5.60, "name": "swoosh",         "gain": -13 },
+    { "t": 7.25, "name": "sparkle",        "gain": -8 },
+    { "t": 8.00, "name": "chime",          "gain": -6 },
+    { "t": 8.90, "name": "pop",            "gain": -14 },
+    { "t": 11.55, "name": "whoosh",        "gain": -10 },
+    { "t": 11.75, "name": "ding",          "gain": -9 },
+    { "t": 13.10, "name": "pop",           "gain": -13 }
+  ],
+  "voice": null
+}

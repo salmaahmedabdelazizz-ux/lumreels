@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8">
+<style>
+@import url('../fonts/fonts.local.css');
+@import url('assets/masks.css');
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F5EFE3}
+body{direction:rtl;font-family:'Amiri',serif;-webkit-font-smoothing:antialiased;position:relative}
+.abs{position:absolute}
+/* camera: container in "z=1" units = 1104x1920 (source 1638x2848 x 0.674) */
+#cam{position:absolute;left:0;top:0;width:1104px;height:1920px;transform-origin:0 0;direction:ltr}
+.stage{position:absolute;inset:0}
+.stage img{position:absolute;left:0;top:0;width:100%;height:100%}
+.word{position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;mask-mode:alpha}
+.word div{position:absolute;left:362px;width:360px;top:796px;text-align:center;font-family:'Aref Ruqaa';font-weight:700;
+  font-size:110px;line-height:1.08;color:#183A2A;mix-blend-mode:multiply;opacity:.92;filter:blur(.3px);direction:rtl}
+.kick{font-family:'Reem Kufi';font-size:34px;color:#B88B2E;display:flex;gap:18px;align-items:center;justify-content:center}
+.kick .en{font-family:'Cinzel';font-size:22px;letter-spacing:.34em;direction:ltr}
+.kick i{width:9px;height:9px;background:#B88B2E;transform:rotate(45deg);display:inline-block}
+.h{font-family:'Aref Ruqaa';font-weight:700;color:#21385C;line-height:1.3;text-align:center}
+.pill{display:inline-block;background:rgba(245,239,227,.94);padding:10px 44px 26px;border-radius:70px;box-shadow:0 8px 30px rgba(30,40,60,.12)}
+.sub{font-family:'Amiri';font-size:44px;color:#26344A;text-align:center}
+.cta{display:inline-block;font-family:'Reem Kufi';font-size:40px;color:#21385C;background:#F5EFE3;padding:16px 48px 22px;border-radius:60px;word-spacing:.3em}
+#flash{position:absolute;inset:0;background:#fff;pointer-events:none;opacity:0}
+#end{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 40%,#2B4672 0%,#21385C 55%,#182A47 100%)}
+[data-in]{opacity:0}
+</style></head><body>
+
+<div id="cam">
+  <!-- every stage = photo + the printed word showing only where the plate is clean -->
+  <div class="stage" id="st0"><img src="assets/0-empty.jpg"><div class="word"><div>بالهنا<br>والشفا</div></div></div>
+  <div class="stage" id="st3"><img src="assets/3-finished.jpg"><div class="word mask-3-finished"><div>بالهنا<br>والشفا</div></div></div>
+  <div class="stage" id="st2"><img src="assets/2-half.jpg"><div class="word mask-2-half"><div>بالهنا<br>والشفا</div></div></div>
+  <div class="stage" id="st1"><img src="assets/1-full.jpg"><div class="word mask-1-full"><div>بالهنا<br>والشفا</div></div></div>
+</div>
+<div id="flash"></div>
+
+<!-- hook -->
+<div class="abs" id="hook" style="left:0;right:0;top:250px;text-align:center;opacity:0">
+  <span class="pill h" style="font-size:82px;">استنى لآخر لقمة..</span>
+</div>
+
+<!-- reveal copy -->
+<div class="abs" id="rv1" style="left:0;right:0;top:196px;opacity:0"><div class="kick"><span>كلام على طبق</span><i></i><span class="en">ARABIC WORDS</span></div></div>
+<div class="abs" id="rv2" style="left:0;right:0;top:262px;text-align:center;opacity:0"><span class="pill h" style="font-size:80px;">وفي الآخر.. <span style="color:#B88B2E">كلمة من القلب</span></span></div>
+<div class="abs sub" id="rv3" style="left:60px;right:60px;top:1610px;opacity:0"><span class="pill" style="padding:8px 36px 16px;font-size:42px;">كلمات من لهجتنا.. مكتوبة على طبقك</span></div>
+
+<!-- end card -->
+<div id="end">
+  <img class="abs" data-in="0.1" data-anim="scale" src="../../00_brand/lamma-monogram-gold.png" style="left:410px;top:450px;width:260px;">
+  <img class="abs" data-in="0.4" src="../../00_brand/lamma-wordmark-cream.png" style="left:340px;top:800px;width:400px;">
+  <div class="abs" data-in="0.7" style="left:0;right:0;top:900px;text-align:center;font-family:'Cormorant Garamond';font-style:italic;font-size:52px;color:#E2BE6A;">A Heritage of Your Own</div>
+  <div class="abs h" data-in="1.0" style="left:60px;right:60px;top:1020px;font-size:84px;color:#F5EFE3">اختار كلمتك.. <span style="color:#E2BE6A">واطلب طقمك</span></div>
+  <div class="abs" data-in="1.5" style="left:0;right:0;top:1190px;text-align:center;"><span class="cta">ابعتلنا رسالة ← اللينك في البايو</span></div>
+</div>
+
+<script>
+const T = { land:0.35, half:3.4, fin:5.6, cleanA:7.2, cleanB:8.0, endA:11.6, dur:15.5 };
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog=(t,s,d)=>clamp((t-s)/d);
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const outBack=x=>{const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const lerp=(a,b,k)=>a+(b-a)*k;
+const $=id=>document.getElementById(id);
+const FX=542, FY=921;               // plate centre in container units
+// tiny deterministic stop-motion jitter per stage
+const JIT={st1:[0,0],st2:[-3,2],st3:[2,-2],st0:[0,0]};
+
+window.render=function(t){
+  // --- which stage shows
+  const vis={st1:0,st2:0,st3:0,st0:0};
+  if(t<T.half) vis.st1=1; else if(t<T.fin) vis.st2=1; else if(t<T.cleanA) vis.st3=1;
+  else { const k=eio(prog(t,T.cleanA,T.cleanB-T.cleanA)); vis.st3=1-k; vis.st0=1; }
+  for(const id in vis){ const e=$(id); e.style.opacity=vis[id]; e.style.display=vis[id]>0?'block':'none';
+    e.style.transform=`translate(${JIT[id][0]}px,${JIT[id][1]}px)`; }
+  // the clean plate sits under the dissolving finished one
+  $('st0').style.zIndex=0; $('st3').style.zIndex=1; $('st2').style.zIndex=2; $('st1').style.zIndex=3;
+
+  // --- camera: drop-in, slow push, push-in on the word at the end
+  let z;
+  if(t<T.land){ const k=eo(prog(t,0,T.land)); z=lerp(1.34,1.12,k); }
+  else if(t<T.land+0.25){ const k=prog(t,T.land,0.25); z=1.12-0.012*Math.sin(k*Math.PI); }   // settle bounce
+  else if(t<T.cleanB) z=lerp(1.12,1.16,prog(t,T.land+0.25,T.cleanB-T.land-0.25));
+  else z=lerp(1.16,1.27,eio(prog(t,T.cleanB,3.4)));
+  $('cam').style.transform=`translate(540px,1000px) scale(${z}) translate(${-FX}px,${-FY}px)`;
+  document.body.style.background='#F5EFE3';
+  $('cam').style.opacity = clamp(t/0.18);
+
+  // --- flashes on each stop-motion cut
+  const fl = (c)=>{ const d=t-c; return d>=0&&d<0.16 ? (1-d/0.16)*0.55 : 0; };
+  $('flash').style.opacity = Math.max(fl(T.land)*0.6, fl(T.half), fl(T.fin));
+
+  // --- copy
+  const fade=(id,a,b,inD=0.5,outD=0.4)=>{ const k=Math.min(eo(prog(t,a,inD)), 1-prog(t,b,outD)); const e=$(id);
+    e.style.opacity=k; e.style.transform=`translateY(${(1-eo(prog(t,a,inD)))*26}px)`; };
+  fade('hook',0.5,T.half-0.35);
+  fade('rv1',T.cleanB+0.3,T.endA-0.3);
+  fade('rv2',T.cleanB+0.6,T.endA-0.3);
+  fade('rv3',T.cleanB+1.2,T.endA-0.3);
+
+  // --- end card
+  const ek=eo(prog(t,T.endA,0.5)); $('end').style.opacity=ek; $('end').style.display=ek>0?'block':'none';
+  const lt=t-T.endA;
+  document.querySelectorAll('#end [data-in]').forEach(e=>{
+    const k=eo(clamp((lt-+e.dataset.in)/0.7)); e.style.opacity=k;
+    e.style.transform = e.dataset.anim==='scale' ? `scale(${0.86+0.14*k})` : `translateY(${(1-k)*28}px)`;
+  });
+};
+window.DURATION=T.dur;
+render(0);
+</script>
+</body></html>
